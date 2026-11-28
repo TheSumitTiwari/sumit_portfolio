@@ -5,34 +5,51 @@ import { FiDownload } from "react-icons/fi";
 import Social from "@/components/Social";
 import Photo from "@/components/Photo";
 import Stats from "@/components/Stats";
+import portfolio, { getStats } from "@/lib/portfolio";
 
 const Home = () => {
+  const { profile } = portfolio;
+  const cvButtonProps = {
+    variant: "outline",
+    size: "lg",
+    className: "uppercase flex items-center gap-2",
+  };
+  const cvLabel = (
+    <>
+      <span>Download CV</span>
+      <FiDownload />
+    </>
+  );
   return (
     <section className="h-full">
       <div className="container mx-auto h-full">
         <div className="flex flex-col xl:flex-row items-center justify-between xl:pt-8 xl:pb-24">
           {/* texts */}
           <div className="text-center xl:text-left order-2 xl:order-none">
-            <span className="text-xl">Software Developer</span>
+            <span className="text-xl">{profile.role}</span>
             <h1 className="h1 mb-6">
               Hello I'm <br />{" "}
-              <span className="text-accent"> Sumit Tiwari</span>
+              <span className="text-accent"> {profile.name}</span>
             </h1>
             <p className="max-w-[500px] mb-9 text-white/80">
-              I specialize in creating seamless digital experiences and have
-              strong expertise in a wide range of programming languages and
-              technologies.
+              {profile.tagline}
             </p>
             {/* btn and socials */}
             <div className="flex flex-col xl:flex-row items-center gap-8">
-              <Button
-                variant="outline"
-                size="lg"
-                className="uppercase flex items-center gap-2"
-              >
-                <span>Download CV</span>
-                <FiDownload />
-              </Button>
+              {profile.cv ? (
+                <Button asChild {...cvButtonProps}>
+                  <a
+                    href={profile.cv}
+                    download
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {cvLabel}
+                  </a>
+                </Button>
+              ) : (
+                <Button {...cvButtonProps}>{cvLabel}</Button>
+              )}
               <div className="mb-8 xl:mb-0">
                 <Social
                   containerStyles="flex gap-6"
@@ -47,7 +64,7 @@ const Home = () => {
           </div>
         </div>
       </div>
-      <Stats />
+      <Stats stats={getStats()} />
     </section>
   );
 };

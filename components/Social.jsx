@@ -1,29 +1,20 @@
 import Link from "next/link";
-import { FaGithub, FaLinkedinIn, FaInstagram } from "react-icons/fa";
-import { BiLogoGmail } from "react-icons/bi";
-
-const socials = [
-  { icon: <FaGithub />, path: "https://github.com/TheSumitTiwari" },
-  {
-    icon: <FaLinkedinIn />,
-    path: "https://www.linkedin.com/in/thesumittiwari",
-  },
-  { icon: <BiLogoGmail />, path: "mailto:thesumit98@gmail.com" },
-  { icon: <FaInstagram />, path: "https://www.instagram.com/thesumittiwari_" },
-];
+import portfolio from "@/config/portfolio";
+import { Icon } from "@/lib/icons";
 
 const Social = ({ containerStyles, iconStyles }) => {
   return (
     <div className={containerStyles}>
-      {socials.map((item, index) => {
+      {portfolio.socials.map((item, index) => {
         return (
           <Link
             key={index}
-            href={item.path}
+            href={item.url}
+            aria-label={item.label}
             className={iconStyles}
             target="_blank"
           >
-            {item.icon}
+            <Icon name={item.icon} />
           </Link>
         );
       })}

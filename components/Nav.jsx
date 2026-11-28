@@ -2,25 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import portfolio from "@/config/portfolio";
 
-const links = [
-  {
-    name: "home",
-    path: "/",
-  },
-  {
-    name: "resume",
-    path: "/resume",
-  },
-  {
-    name: "certificates",
-    path: "/certificates",
-  },
-  {
-    name: "projects",
-    path: "/projects",
-  },
-];
+const links = portfolio.navigation.filter((link) => !link.hideOnDesktop);
 
 const Nav = () => {
   const pathname = usePathname();

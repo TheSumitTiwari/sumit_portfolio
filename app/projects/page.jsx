@@ -17,197 +17,17 @@ import Link from "next/link";
 import Image from "next/image";
 import WorkSliderBtns from "@/components/WorkSliderBtns";
 
-const projects = [
-  {
-    num: "01",
-    category: "Natural Language Processing",
-    title: "NLP BASED FACEBOOK CHATBOT FOR MP TRAVEL AND TOURISM",
-    description:
-      "This smart chatbot is capable of engaging in conversation with general people similar to a human being and helps the tourists to guide them and provide information about different tourist places in MP to help them have a smooth journey throughout.",
-    stack: [
-      {
-        name: "Python",
-      },
-      {
-        name: "Flask",
-      },
-      {
-        name: "NLTK",
-      },
-      {
-        name: "TensorFlow",
-      },
-      {
-        name: "Scikit-learn",
-      },
-      {
-        name: "Keras",
-      },
-      {
-        name: "Pandas",
-      },
-      {
-        name: "Matplotlib",
-      },
-      {
-        name: "Facebook API",
-      },
-      {
-        name: "Ngrok",
-      },
-      {
-        name: "Numpy",
-      },
-      {
-        name: "Google Colab",
-      },
-    ],
-    image: "/assets/project/NLP.png",
-    role: "Team Lead",
-    github:
-      "https://github.com/TheSumitTiwari/MP-Travel-and-Tourism-Facebook-Chatbot",
-    documents:
-      "https://drive.google.com/file/d/1ts4XjKl9lBpmi-VNMcngcL_QMb7DoRpm/view?usp=sharing",
-  },
-  {
-    num: "02",
-    category: "Web Application & ML",
-    title: "ComRed",
-    description:
-      "Comred is a Web Application that uses Advance ML models to predict the most probable Prognosis or Diagnosis of diseases based solely on an individual’s early symptoms.",
-    stack: [
-      {
-        name: "EJS",
-      },
-      {
-        name: "CSS",
-      },
-      {
-        name: "Python",
-      },
-      {
-        name: "Javascript",
-      },
-      {
-        name: "Node JS",
-      },
-      {
-        name: "Express JS",
-      },
-      {
-        name: "Semantic UI",
-      },
-      {
-        name: "MongoDB",
-      },
-      {
-        name: "TensorFlow",
-      },
-      {
-        name: "Scikit-learn",
-      },
-      {
-        name: "Keras",
-      },
-      {
-        name: "Pandas",
-      },
-      {
-        name: "Numpy",
-      },
-      {
-        name: "Matplotlib",
-      },
-      {
-        name: "Google Colab",
-      },
-    ],
-    image: "/assets/project/comred.png",
-    role: "Team Lead",
-    github: "https://github.com/TheSumitTiwari/COMRED",
-    documents:
-      "https://docs.google.com/presentation/d/1Su5Knb243B079mP8qI_P7Xg49wlDmfp4A0fYbpODGK8/edit?usp=sharing",
-  },
-  {
-    num: "03",
-    category: "Desktop Application",
-    title: "dataM",
-    description:
-      "It is a desktop application for state government school management. It consists of 4 user levels state, district, block, and school. It works offline as well as online using two-way synchronization of local and remote databases.",
-    stack: [
-      {
-        name: "HTML 5",
-      },
-      {
-        name: "CSS 3",
-      },
-      {
-        name: "Javascript",
-      },
-      {
-        name: "Node JS",
-      },
-      {
-        name: "Electron JS",
-      },
-      {
-        name: "Semantic UI",
-      },
-      {
-        name: "PouchDB",
-      },
-      {
-        name: "CouchDB",
-      },
-    ],
-    image: "/assets/project/dataM.png",
-    role: "Team Lead",
-    github: "https://github.com/TheSumitTiwari/dataM",
-    documents:
-      "https://docs.google.com/presentation/d/1HrioQ1REY9WQegtCWsfU6KNzJ7cerQQR/edit?usp=sharing&ouid=112571736100424951370&rtpof=true&sd=true",
-  },
-  {
-    num: "04",
-    category: "Web Application",
-    title: "askQ",
-    description:
-      "It is a desktop application for state government school management. It consists of 4 user levels state, district, block, and school. It works offline as well as online using two-way synchronization of local and remote databases.",
-    stack: [
-      {
-        name: "HTML 5",
-      },
-      {
-        name: "CSS 3",
-      },
-      {
-        name: "Javascript",
-      },
-      {
-        name: "Node JS",
-      },
-      {
-        name: "Express JS",
-      },
-      {
-        name: "Bootstrap",
-      },
-      {
-        name: "MongoDB",
-      },
-    ],
-    image: "/assets/project/askQ.jpeg",
-    role: "Team Lead",
-    github: "https://github.com/TheSumitTiwari/AskQ",
-    documents: "",
-  },
-];
+import portfolio from "@/config/portfolio";
+import { itemNumber } from "@/lib/portfolio";
+
+const projects = portfolio.projects;
 
 const Projects = () => {
-  const [project, setProject] = useState(projects[0]);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const project = projects[activeIndex];
 
   const handleSlideChange = (swiper) => {
-    const currentIndex = swiper.activeIndex;
-    setProject(projects[currentIndex]);
+    setActiveIndex(swiper.activeIndex);
   };
 
   return (
@@ -225,7 +45,7 @@ const Projects = () => {
             <div className="flex flex-col gap-[30px] h-[50%]">
               {/* outline num */}
               <div className="text-8xl leading-none font-extrabold text-transparent text-outline">
-                {project.num}
+                {itemNumber(activeIndex)}
               </div>
               {/* project category */}
               <h2 className="text-[42px] font-bold leading-none text-white group-hover:text-accent transition-all duration-500 capitalize">
@@ -238,7 +58,7 @@ const Projects = () => {
                 {project.stack.map((item, index) => {
                   return (
                     <span key={index} className="text-xl text-accent">
-                      {item.name}
+                      {item}
                       {index !== project.stack.length - 1 ? ", " : "."}
                     </span>
                   );
@@ -246,18 +66,20 @@ const Projects = () => {
               </ul>
               {/* <div className="border border-white/20"></div> */}
               <div className="flex items-center gap-4">
-                <Link href={project.documents}>
-                  <TooltipProvider delayDuration={100}>
-                    <Tooltip>
-                      <TooltipTrigger className="w-[70px] h-[70px] rounded-full bg-white/5 flex justify-center items-center group">
-                        <IoIosDocument className="text-white text-3xl group-hover:text-accent" />
-                      </TooltipTrigger>
-                      <TooltipContent>
-                        <p>Documents</p>
-                      </TooltipContent>
-                    </Tooltip>
-                  </TooltipProvider>
-                </Link>
+                {project.documents && (
+                  <Link href={project.documents}>
+                    <TooltipProvider delayDuration={100}>
+                      <Tooltip>
+                        <TooltipTrigger className="w-[70px] h-[70px] rounded-full bg-white/5 flex justify-center items-center group">
+                          <IoIosDocument className="text-white text-3xl group-hover:text-accent" />
+                        </TooltipTrigger>
+                        <TooltipContent>
+                          <p>Documents</p>
+                        </TooltipContent>
+                      </Tooltip>
+                    </TooltipProvider>
+                  </Link>
+                )}
                 {/* github url */}
                 <Link href={project.github}>
                   <TooltipProvider delayDuration={100}>

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import portfolio from "@/config/portfolio";
 
 const Photo = () => {
   return (
@@ -23,11 +24,11 @@ const Photo = () => {
           className="w-[298px] h-[298px] xl:w-[498px] xl:h-[498px] mix-blend-lighten absolute"
         >
           <Image
-            src="/assets/3d_Profile.png"
+            src={portfolio.profile.photo}
             priority
             quality={100}
             fill
-            alt="Sumit Tiwari"
+            alt={portfolio.profile.name}
             className="object-contain"
           />
         </motion.div>

@@ -15,16 +15,18 @@ import {
 
 import { FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 
+import portfolio from "@/config/portfolio";
+
 const info = [
   {
     icon: <FaEnvelope />,
     title: "Email",
-    description: "thesumit98@gmail.com",
+    description: portfolio.profile.email,
   },
   {
     icon: <FaMapMarkerAlt />,
     title: "Address",
-    description: "Hyderabad, Telangana",
+    description: portfolio.profile.location,
   },
 ];
 

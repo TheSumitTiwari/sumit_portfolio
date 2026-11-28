@@ -4,29 +4,9 @@ import { usePathname } from "next/navigation";
 import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
 import Link from "next/link";
 import { CiMenuFries, CIMenuFries } from "react-icons/ci";
+import portfolio from "@/config/portfolio";
 
-const links = [
-  {
-    name: "home",
-    path: "/",
-  },
-  {
-    name: "resume",
-    path: "/resume",
-  },
-  {
-    name: "certificates",
-    path: "/certificates",
-  },
-  {
-    name: "projects",
-    path: "/projects",
-  },
-  {
-    name: "contact",
-    path: "/contact",
-  },
-];
+const links = portfolio.navigation;
 
 const MobileNav = () => {
   const pathname = usePathname();
@@ -39,7 +19,7 @@ const MobileNav = () => {
         <div className="mt-32 mb-40 text-center text-2xl">
           <Link href="/">
             <h1 className="text-4xl font-semibold">
-              Sumit <span className="text-accent">.</span>
+              {portfolio.profile.shortName} <span className="text-accent">.</span>
             </h1>
           </Link>
         </div>

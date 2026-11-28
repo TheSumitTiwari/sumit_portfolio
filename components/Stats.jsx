@@ -2,30 +2,8 @@
 
 import CountUp from "react-countup";
 
-const stats = [
-  {
-    num: 2,
-    symbol: "+",
-    text: "Years of Experience",
-  },
-  {
-    num: 10,
-    symbol: "+",
-    text: "Awards Won",
-  },
-  {
-    num: 12,
-    symbol: "",
-    text: "Certifications Acquired",
-  },
-  {
-    num: 8,
-    symbol: "+",
-    text: "Technologies Mastered",
-  },
-];
-
-const Stats = () => {
+// `stats` is resolved on the server (see getStats in lib/portfolio.js)
+const Stats = ({ stats }) => {
   return (
     <section className="pt-4 pb-12 xl:pt-0 xl:pb-0">
       <div className="container mx-auto">
@@ -37,19 +15,19 @@ const Stats = () => {
                 key={index}
               >
                 <CountUp
-                  end={item.num}
+                  end={item.value}
                   duration={5}
                   delay={2}
                   className="text-4xl xl:text-6xl font-extrabold"
-                  suffix={item.symbol}
+                  suffix={item.suffix}
                 />
                 {/* <p className="text-4xl xl:text-6xl font-light">{item.symbol}</p> */}
                 <p
                   className={`${
-                    item.text.length < 15 ? "max-w-[100px]" : "max-w-[150px]"
+                    item.label.length < 15 ? "max-w-[100px]" : "max-w-[150px]"
                   } leading-snug text-white/80`}
                 >
-                  {item.text}
+                  {item.label}
                 </p>
               </div>
             );
