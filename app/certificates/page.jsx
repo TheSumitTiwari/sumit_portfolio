@@ -15,7 +15,7 @@ const Certificates = () => {
           initial={{ opacity: 0 }}
           animate={{
             opacity: 1,
-            transition: { delay: 2.4, duration: 0.4, ease: "easeIn" },
+            transition: { delay: 0.6, duration: 0.4, ease: "easeIn" },
           }}
           className="grid grid-cols-1 md:grid-cols-2 gap-[60px]"
         >
@@ -32,13 +32,16 @@ const Certificates = () => {
                   </div>
                   <Link
                     href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View certificate: ${item.title}`}
                     className="w-[50px] h-[50px] rounded-full bg-white group-hover:bg-accent transition-all duration-500 flex justify-center items-center hover:-rotate-45 "
                   >
                     <BsArrowDownRight className="text-primary text-3xl" />
                   </Link>
                 </div>
                 {/* title */}
-                <h2 className="text-[22px] font-bold loading-none text-white group-hover:text-accent transition-all duration-500">
+                <h2 className="text-[22px] font-bold leading-none text-white group-hover:text-accent transition-all duration-500">
                   {item.title}
                 </h2>
                 <span className="text-accent text-[16px]">

@@ -17,10 +17,21 @@ const Stats = ({ stats }) => {
                 <CountUp
                   end={item.value}
                   duration={5}
-                  delay={2}
+                  delay={0.5}
                   className="text-4xl xl:text-6xl font-extrabold"
                   suffix={item.suffix}
-                />
+                >
+                  {/* render the final value on the server so it shows without JS */}
+                  {({ countUpRef }) => (
+                    <span
+                      ref={countUpRef}
+                      className="text-4xl xl:text-6xl font-extrabold"
+                    >
+                      {item.value}
+                      {item.suffix}
+                    </span>
+                  )}
+                </CountUp>
                 {/* <p className="text-4xl xl:text-6xl font-light">{item.symbol}</p> */}
                 <p
                   className={`${

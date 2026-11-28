@@ -12,7 +12,8 @@ const Social = ({ containerStyles, iconStyles }) => {
             href={item.url}
             aria-label={item.label}
             className={iconStyles}
-            target="_blank"
+            target={item.url.startsWith("mailto:") ? undefined : "_blank"}
+            rel="noopener noreferrer"
           >
             <Icon name={item.icon} />
           </Link>

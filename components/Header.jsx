@@ -10,16 +10,16 @@ const Header = () => {
       <div className="container mx-auto flex justify-between items-center">
         {/* logo */}
         <Link href="/">
-          <h1 className="text-4xl font-semibold">
+          <span className="text-4xl font-semibold">
             {portfolio.profile.shortName} <span className="text-accent">.</span>
-          </h1>
+          </span>
         </Link>
         {/* desktop nav & hire me button*/}
         <div className="hidden xl:flex items-center gap-8">
           <Nav />
-          <Link href="/contact">
-            <Button>Contact Me</Button>
-          </Link>
+          <Button asChild>
+            <Link href="/contact">Contact Me</Link>
+          </Button>
         </div>
 
         {/* mobile nav */}

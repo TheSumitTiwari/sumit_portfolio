@@ -1,7 +1,7 @@
 "use client";
 
-import { delay, motion } from "framer-motion";
-import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import { BsArrowUpRight, BsGithub } from "react-icons/bs";
@@ -12,7 +12,7 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@radix-ui/react-tooltip";
+} from "@/components/ui/tooltip";
 import Link from "next/link";
 import Image from "next/image";
 import WorkSliderBtns from "@/components/WorkSliderBtns";
@@ -35,7 +35,7 @@ const Projects = () => {
       initial={{ opacity: 0 }}
       animate={{
         opacity: 1,
-        transition: { delay: 2.4, duration: 0.4, ease: "easeIn" },
+        transition: { delay: 0.6, duration: 0.4, ease: "easeIn" },
       }}
       className="min-h-[80vh] flex flex-col justify-center py-12 xl:px-0"
     >
@@ -47,52 +47,61 @@ const Projects = () => {
               <div className="text-8xl leading-none font-extrabold text-transparent text-outline">
                 {itemNumber(activeIndex)}
               </div>
-              {/* project category */}
-              <h2 className="text-[42px] font-bold leading-none text-white group-hover:text-accent transition-all duration-500 capitalize">
-                {project.title}
-              </h2>
+              {/* title, category and role */}
+              <div className="flex flex-col gap-2">
+                <h2 className="text-[42px] font-bold leading-none text-white capitalize">
+                  {project.title}
+                </h2>
+                <p className="text-sm text-white/60">
+                  {project.category}
+                  {project.role ? ` · ${project.role}` : ""}
+                </p>
+              </div>
               {/* project description */}
               <p className="text-white/60">{project.description}</p>
               {/* stack */}
-              <ul className="">
-                {project.stack.map((item, index) => {
-                  return (
-                    <span key={index} className="text-xl text-accent">
-                      {item}
-                      {index !== project.stack.length - 1 ? ", " : "."}
-                    </span>
-                  );
-                })}
-              </ul>
+              <p className="text-xl text-accent">{project.stack.join(", ")}.</p>
               {/* <div className="border border-white/20"></div> */}
               <div className="flex items-center gap-4">
                 {project.documents && (
-                  <Link href={project.documents}>
-                    <TooltipProvider delayDuration={100}>
-                      <Tooltip>
-                        <TooltipTrigger className="w-[70px] h-[70px] rounded-full bg-white/5 flex justify-center items-center group">
-                          <IoIosDocument className="text-white text-3xl group-hover:text-accent" />
-                        </TooltipTrigger>
-                        <TooltipContent>
-                          <p>Documents</p>
-                        </TooltipContent>
-                      </Tooltip>
-                    </TooltipProvider>
-                  </Link>
-                )}
-                {/* github url */}
-                <Link href={project.github}>
                   <TooltipProvider delayDuration={100}>
                     <Tooltip>
-                      <TooltipTrigger className="w-[70px] h-[70px] rounded-full bg-white/5 flex justify-center items-center group">
-                        <BsGithub className="text-white text-3xl group-hover:text-accent" />
+                      <TooltipTrigger asChild>
+                        <Link
+                          href={project.documents}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Documents"
+                          className="w-[70px] h-[70px] rounded-full bg-white/5 flex justify-center items-center group"
+                        >
+                          <IoIosDocument className="text-white text-3xl group-hover:text-accent" />
+                        </Link>
                       </TooltipTrigger>
                       <TooltipContent>
-                        <p>Github Repo</p>
+                        <p>Documents</p>
                       </TooltipContent>
                     </Tooltip>
                   </TooltipProvider>
-                </Link>
+                )}
+                {/* github url */}
+                <TooltipProvider delayDuration={100}>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Link
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Github Repo"
+                        className="w-[70px] h-[70px] rounded-full bg-white/5 flex justify-center items-center group"
+                      >
+                        <BsGithub className="text-white text-3xl group-hover:text-accent" />
+                      </Link>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>Github Repo</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
               </div>
             </div>
           </div>
@@ -114,8 +123,10 @@ const Projects = () => {
                         <Image
                           src={project.image}
                           fill
+                          alt={project.title}
+                          sizes="(min-width:1200px) 50vw, 100vw"
                           className="object-cover"
-                        ></Image>
+                        />
                       </div>
                     </div>
                   </SwiperSlide>
@@ -123,8 +134,8 @@ const Projects = () => {
               })}
               {/* slider button */}
               <WorkSliderBtns
-                containerStyles="flex gap-2 absolute right-0 bottom-[calc(50%_-_22px)] xl:bottom-0 z-20 w-full justify-between xl:w-max xl:justify-none"
-                btnStyles="bg-accent hover:bg-accent text-primary text-[22px] w-[44px] h-[44px] flex justify-center items-center transition-all"
+                containerStyles="flex gap-2 absolute right-0 bottom-[calc(50%_-_22px)] xl:bottom-0 z-20 w-full justify-between xl:w-max xl:justify-start"
+                btnStyles="bg-accent hover:bg-accent-hover text-primary text-[22px] w-[44px] h-[44px] flex justify-center items-center transition-all"
               />
             </Swiper>
           </div>

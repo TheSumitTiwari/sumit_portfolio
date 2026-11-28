@@ -42,7 +42,8 @@ const portfolio = {
   // ---------------------------------------------------------------
   seo: {
     title: "Sumit Tiwari",
-    description: "Sumit Tiwari Portfolio",
+    description:
+      "Portfolio of Sumit Tiwari, a software developer — projects, experience, skills and certifications.",
   },
 
   // ---------------------------------------------------------------
@@ -211,13 +212,13 @@ const portfolio = {
       title: "Python and Django Full Stack Web Developer Bootcamp",
       issued: "Jan, 2021",
       organization: "Udemy",
-      url: "http://ude.my/UC-e5d07f09-7dfd-4813-bcd8-eb742987bb5a/",
+      url: "https://ude.my/UC-e5d07f09-7dfd-4813-bcd8-eb742987bb5a/",
     },
     {
       title: "MERN Stack Front To Back: Full Stack React, Redux & Node.js",
       issued: "Aug, 2020",
       organization: "Udemy",
-      url: "http://ude.my/UC-5f2d1958-2db5-42cb-867b-f28e4f846adb/",
+      url: "https://ude.my/UC-5f2d1958-2db5-42cb-867b-f28e4f846adb/",
     },
     {
       title: "Machine Learning Specialization",
@@ -229,25 +230,25 @@ const portfolio = {
       title: "Modern React with Redux",
       issued: "Jun, 2020",
       organization: "Udemy",
-      url: "http://ude.my/UC-f31cbbf7-6d2b-4695-90bc-bea1b7eab7e8/",
+      url: "https://ude.my/UC-f31cbbf7-6d2b-4695-90bc-bea1b7eab7e8/",
     },
     {
       title: "Natural Language Processing in TensorFlow",
       issued: "Jun, 2020",
       organization: "Coursera",
-      url: "http://coursera.org/verify/PTTMM6XJZ32K",
+      url: "https://coursera.org/verify/PTTMM6XJZ32K",
     },
     {
       title: "Deep Learning Specialization",
       issued: "Apr, 2020",
       organization: "Coursera",
-      url: "http://coursera.org/verify/specialization/87Q62WLGSNX7",
+      url: "https://coursera.org/verify/specialization/87Q62WLGSNX7",
     },
     {
       title: "The Web Developer Bootcamp",
       issued: "Apr, 2020",
       organization: "Udemy",
-      url: "http://ude.my/UC-c0289606-9482-47f5-a687-2953de31b4dd",
+      url: "https://ude.my/UC-c0289606-9482-47f5-a687-2953de31b4dd",
     },
   ],
 
@@ -285,7 +286,7 @@ const portfolio = {
       category: "Web Application & ML",
       title: "ComRed",
       description:
-        "Comred is a Web Application that uses Advance ML models to predict the most probable Prognosis or Diagnosis of diseases based solely on an individual’s early symptoms.",
+        "Comred is a Web Application that uses Advanced ML models to predict the most probable Prognosis or Diagnosis of diseases based solely on an individual’s early symptoms.",
       stack: [
         "EJS",
         "CSS",

@@ -3,16 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-
+import { useState } from "react";
 import { FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 
 import portfolio from "@/config/portfolio";
@@ -22,6 +13,7 @@ const info = [
     icon: <FaEnvelope />,
     title: "Email",
     description: portfolio.profile.email,
+    href: `mailto:${portfolio.profile.email}`,
   },
   {
     icon: <FaMapMarkerAlt />,
@@ -33,19 +25,35 @@ const info = [
 import { motion } from "framer-motion";
 
 const Contact = () => {
+  const [sent, setSent] = useState(false);
+
+  // No backend: compose the message in the visitor's mail client.
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const name = `${f.get("firstname")} ${f.get("lastname")}`.trim();
+    const body = `${f.get("message")}\n\n— ${name}\nEmail: ${f.get("email")}${
+      f.get("phone") ? `\nPhone: ${f.get("phone")}` : ""
+    }`;
+    window.location.href = `mailto:${portfolio.profile.email}?subject=${encodeURIComponent(
+      `Portfolio contact from ${name}`
+    )}&body=${encodeURIComponent(body)}`;
+    setSent(true);
+  };
+
   return (
     <motion.section
-      initial={{}}
+      initial={{ opacity: 0 }}
       animate={{
         opacity: 1,
-        transition: { delay: 2.4, duration: 0.4, ease: "easeIn" },
+        transition: { delay: 0.6, duration: 0.4, ease: "easeIn" },
       }}
       className="py-6"
     >
       <div className="container mx-auto">
         <div className="flex flex-col xl:flex-row gap-[30px]">
           <div className="xl:w-[54%] order-2 xl:order-none">
-            <form className="flex flex-col gap-6 p-10 bg-[#27272c] rounded-xl">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-6 p-10 bg-[#27272c] rounded-xl">
               <h3 className="text-4xl text-accent">Let's work together</h3>
               {/* <p>
                 Duis tempor commodo id minim eiusmod labore anim est excepteur
@@ -53,19 +61,27 @@ const Contact = () => {
               </p> */}
               {/* input */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Input type="firstname" placeholder="First name" />
-                <Input type="lastname" placeholder="Last name" />
-                <Input type="email" placeholder="Email address" />
-                <Input type="phone" placeholder="Phone number" />
+                <Input name="firstname" type="text" autoComplete="given-name" required placeholder="First name" />
+                <Input name="lastname" type="text" autoComplete="family-name" required placeholder="Last name" />
+                <Input name="email" type="email" autoComplete="email" required placeholder="Email address" />
+                <Input name="phone" type="tel" autoComplete="tel" placeholder="Phone number" />
               </div>
               {/* message */}
               <Textarea
+                name="message"
+                required
                 className="h-[200px]"
                 placeholder="Type your message here."
               />
               <Button size="md" className="max-w-40">
                 send message
               </Button>
+              {sent && (
+                <p role="status" className="text-accent">
+                  Opening your email app to send the message. If nothing
+                  opens, write to {portfolio.profile.email}.
+                </p>
+              )}
             </form>
           </div>
           <div className="flex-1 flex items-center xl:justify-end order-1 xl:order-none mb-8 xl:mb-0">
@@ -78,7 +94,15 @@ const Contact = () => {
                     </div>
                     <div className="flex-1">
                       <p className="text-white/60">{item.title}</p>
-                      <h3 className="text-xl">{item.description}</h3>
+                      <h3 className="text-xl">
+                        {item.href ? (
+                          <a href={item.href} className="hover:text-accent">
+                            {item.description}
+                          </a>
+                        ) : (
+                          item.description
+                        )}
+                      </h3>
                     </div>
                   </li>
                 );
