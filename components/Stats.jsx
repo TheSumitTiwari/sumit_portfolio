@@ -17,8 +17,8 @@ const Stats = ({ stats }) => {
                 <CountUp
                   end={item.value}
                   duration={5}
-                  delay={0.5}
-                  className="text-4xl xl:text-6xl font-extrabold"
+                  // with a render prop the component only auto-starts when delay is 0
+                  delay={0}
                   suffix={item.suffix}
                 >
                   {/* render the final value on the server so it shows without JS */}
